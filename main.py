@@ -151,11 +151,10 @@ def bulk_delete():
 if __name__=="__main__":
     with app.app_context():
         hashed_pw=generate_password_hash("PPRA@098")
-        # new_admin =Admin(username='pratik',password_hash=hashed_pw) # have to be commented after one run
-        # db.session.add(new_admin) # have to be commented after one run
+        
         db.create_all()
-        # db.session.commit()# have to be commented after one run
-        # ← manually create the context, since there's no real request happening
+        
+        
     app.run(debug=True)
 
 
