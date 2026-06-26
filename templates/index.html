@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Himalayan Horizon &mdash; Nepal, One Trail at a Time</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Site styles -->
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="#top">
+      <span class="brand-flag" aria-hidden="true"></span>
+      Himalayan Horizon
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto gap-lg-2">
+        <li class="nav-item"><a class="nav-link" href="#destinations">Destinations</a></li>
+        <li class="nav-item"><a class="nav-link" href="#packages">Packages</a></li>
+        <li class="nav-item"><a class="nav-link" href="#planner">Trip Planner</a></li>
+        <li class="nav-item"><a class="nav-link" href="#booking">Book</a></li>
+        <li class="nav-item"><a class="btn btn-cta ms-lg-2" href="#booking">Plan my trip</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO / CAROUSEL ============ -->
+<header id="top" class="hero">
+  <div id="heroCarousel" class="carousel slide carousel-fade h-100" data-bs-ride="carousel">
+    <div class="carousel-inner h-100">
+      <div class="carousel-item active h-100">
+        <img src="https://picsum.photos/seed/everest-hero/1600/900" class="hero-img" alt="Prayer-flag strung trail toward the Khumbu peaks">
+      </div>
+      <div class="carousel-item h-100">
+        <img src="https://picsum.photos/seed/pokhara-hero/1600/900" class="hero-img" alt="Phewa Lake at dawn with the Annapurna range behind it">
+      </div>
+      <div class="carousel-item h-100">
+        <img src="https://picsum.photos/seed/lumbini-hero/1600/900" class="hero-img" alt="Lantern-lit stupa at the Lumbini monastic zone">
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-overlay">
+    <div class="container">
+      <p class="eyebrow">Eastern Himalaya &middot; est. trail since 2014</p>
+      <h1 class="hero-title">Wander the Himalaya,<br>one waypoint at a time.</h1>
+      <p class="hero-sub">Treks, temples, and jungle dawns &mdash; routed by people who've walked every one of them.</p>
+
+      <form class="search-bar" role="search" onsubmit="return false;">
+        <span class="search-icon" aria-hidden="true">&#9906;</span>
+        <input type="text" id="destinationSearch" class="search-input" placeholder="Search a destination or tag &mdash; try &ldquo;wildlife&rdquo; or &ldquo;Everest&rdquo;" aria-label="Search destinations">
+      </form>
+    </div>
+  </div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+  </button>
+</header>
+
+<main>
+
+  <!-- ============ DESTINATIONS ============ -->
+  <section id="destinations" class="section">
+    <div class="container">
+      <p class="eyebrow">01 &mdash; Where to go</p>
+      <h2 class="section-title">Six routes, six different Nepals</h2>
+      <p class="section-lede">Filter by name or tag using the search bar above &mdash; the trail markers below answer to it.</p>
+
+      <div class="row g-4 mt-3" id="destinationGrid">
+
+        <div class="col-md-6 col-lg-4 dest-card" data-tags="adventure trekking everest khumbu mountains">
+          <article class="postcard">
+            <div class="postcard-photo">
+              <img src="https://excitingnepal.com/wp-content/uploads/2021/12/12-Days-Everest-base-Camp-trek.jpeg" alt="Suspension bridge on the trail to Everest Base Camp">
+              <span class="postmark">EBC</span>
+            </div>
+            <div class="postcard-body">
+              <h3>Everest Base Camp</h3>
+              <p>Fourteen days of pine forest, swinging bridges, and thinning air toward the foot of the world's highest peak.</p>
+              <div class="tag-row">
+                <span class="tag">Adventure</span><span class="tag">Trekking</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4 dest-card" data-tags="relax lake pokhara annapurna scenic">
+          <article class="postcard">
+            <div class="postcard-photo">
+              <img src="https://media.tacdn.com/media/attractions-splice-spp-674x446/06/75/8c/d3.jpg" alt="Phewa Lake with paragliders over the Annapurna foothills">
+              <span class="postmark">PKR</span>
+            </div>
+            <div class="postcard-body">
+              <h3>Pokhara &amp; the Annapurna Foothills</h3>
+              <p>Lakeside mornings, paragliding off Sarangkot, and a front-row seat to the Annapurna skyline.</p>
+              <div class="tag-row">
+                <span class="tag">Scenic</span><span class="tag">Relax</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4 dest-card" data-tags="wildlife jungle chitwan safari nature">
+          <article class="postcard">
+            <div class="postcard-photo">
+              <img src="https://www.andbeyond.com/wp-content/uploads/sites/5/indian-elephant-chitwan-nepal.jpg" alt="One-horned rhino at Chitwan National Park">
+              <span class="postmark">CTW</span>
+            </div>
+            <div class="postcard-body">
+              <h3>Chitwan National Park</h3>
+              <p>Dawn canoe rides past one-horned rhinos, jungle walks, and Tharu village evenings.</p>
+              <div class="tag-row">
+                <span class="tag">Wildlife</span><span class="tag">Nature</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4 dest-card" data-tags="pilgrimage culture lumbini buddha heritage">
+          <article class="postcard">
+            <div class="postcard-photo">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Lumbini_-_Mayadevi_Temple_from_South%2C_Lumbini_%289244243566%29.jpg/960px-Lumbini_-_Mayadevi_Temple_from_South%2C_Lumbini_%289244243566%29.jpg" alt="Maya Devi Temple at Lumbini, birthplace of the Buddha">
+              <span class="postmark">LUM</span>
+            </div>
+            <div class="postcard-body">
+              <h3>Lumbini Pilgrimage Circuit</h3>
+              <p>Walk the monastic zone where the Buddha was born, from the Maya Devi Temple to the eternal flame.</p>
+              <div class="tag-row">
+                <span class="tag">Pilgrimage</span><span class="tag">Culture</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4 dest-card" data-tags="culture heritage kathmandu temples cities">
+          <article class="postcard">
+            <div class="postcard-photo">
+              <img src="https://www.authenticindiatours.com/app/uploads/2022/03/Bhaktapur-is-UNESCO-World-Heritage-site-located-in-the-Kathmandu-Valley-Nepal.-min-1-940x585-c-default.jpg" alt="Pagoda rooftops in Kathmandu's Durbar Square">
+              <span class="postmark">KTM</span>
+            </div>
+            <div class="postcard-body">
+              <h3>Kathmandu Valley Heritage</h3>
+              <p>Three durbar squares, the stupas of Boudhanath and Swayambhunath, and alleyways older than the maps say.</p>
+              <div class="tag-row">
+                <span class="tag">Culture</span><span class="tag">Heritage</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4 dest-card" data-tags="adventure remote mustang desert culture">
+          <article class="postcard">
+            <div class="postcard-photo">
+              <img src="https://media.sublimetrails.com/uploads/img/upper-mustang-trek.webp" alt="Wind-carved cliffs of Upper Mustang's high desert">
+              <span class="postmark">UMU</span>
+            </div>
+            <div class="postcard-body">
+              <h3>Upper Mustang</h3>
+              <p>A rain-shadow desert of red cliffs and Tibetan-Buddhist villages, sealed off to outsiders until 1992.</p>
+              <div class="tag-row">
+                <span class="tag">Remote</span><span class="tag">Culture</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+      </div>
+
+      <p id="noResults" class="no-results d-none">No trail matches that search &mdash; try a different name or tag.</p>
+    </div>
+  </section>
+
+  <!-- ============ PACKAGES ============ -->
+  <section id="packages" class="section section-alt">
+    <div class="container">
+      <p class="eyebrow">02 &mdash; Ready-made routes</p>
+      <h2 class="section-title">Pick a package, or build your own below</h2>
+      <p class="section-lede">Every price covers permits, a licensed guide, and lodging. Add any package straight to your itinerary.</p>
+
+      <div class="row g-4 mt-3">
+
+        <div class="col-md-6 col-lg-3">
+          <div class="pkg-card" data-name="Everest Base Camp Trek" data-days="14" data-price="1450">
+            <span class="pkg-duration">14 days</span>
+            <h3>Everest Base Camp Trek</h3>
+            <ul class="pkg-features">
+              <li>Lukla flight &amp; Sherpa guide</li>
+              <li>Tea-house lodging</li>
+              <li>Sagarmatha permits included</li>
+            </ul>
+            <p class="pkg-price">$1,450</p>
+            <button class="btn btn-outline-trail w-100 add-itinerary-btn">Add to itinerary</button>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="pkg-card" data-name="Pokhara Lakeside Escape" data-days="5" data-price="480">
+            <span class="pkg-duration">5 days</span>
+            <h3>Pokhara Lakeside Escape</h3>
+            <ul class="pkg-features">
+              <li>Lakeside boutique stay</li>
+              <li>Sarangkot sunrise &amp; paragliding</li>
+              <li>Day hike to World Peace Pagoda</li>
+            </ul>
+            <p class="pkg-price">$480</p>
+            <button class="btn btn-outline-trail w-100 add-itinerary-btn">Add to itinerary</button>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="pkg-card" data-name="Chitwan Wildlife Safari" data-days="4" data-price="390">
+            <span class="pkg-duration">4 days</span>
+            <h3>Chitwan Wildlife Safari</h3>
+            <ul class="pkg-features">
+              <li>Jungle lodge, full board</li>
+              <li>Canoe ride &amp; jeep safari</li>
+              <li>Tharu cultural evening</li>
+            </ul>
+            <p class="pkg-price">$390</p>
+            <button class="btn btn-outline-trail w-100 add-itinerary-btn">Add to itinerary</button>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="pkg-card" data-name="Lumbini Pilgrimage Tour" data-days="3" data-price="260">
+            <span class="pkg-duration">3 days</span>
+            <h3>Lumbini Pilgrimage Tour</h3>
+            <ul class="pkg-features">
+              <li>Monastic zone walking tour</li>
+              <li>Guided meditation session</li>
+              <li>Visits to 3 monasteries</li>
+            </ul>
+            <p class="pkg-price">$260</p>
+            <button class="btn btn-outline-trail w-100 add-itinerary-btn">Add to itinerary</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRIP PLANNER / ITINERARY BUILDER ============ -->
+  <section id="planner" class="section">
+    <div class="container">
+      <p class="eyebrow">03 &mdash; Build your route</p>
+      <h2 class="section-title">Your trail, in order</h2>
+      <p class="section-lede">Add stops from a package above, or drop in a custom waypoint. Reorder by re-adding &mdash; each stop becomes the next marker on your trail.</p>
+
+      <div class="row g-4 mt-3">
+        <div class="col-lg-5">
+          <div class="planner-add card-quiet">
+            <h3 class="h6 text-uppercase mb-3">Add a custom waypoint</h3>
+            <div class="mb-2">
+              <label for="customStop" class="form-label">Place</label>
+              <input type="text" id="customStop" class="form-control" placeholder="e.g. Bandipur">
+            </div>
+            <div class="row g-2">
+              <div class="col-7">
+                <label for="customDays" class="form-label">Days</label>
+                <input type="number" action="/number" id="customDays" class="form-control" min="1" value="2">
+              </div>
+              <div class="col-5">
+                <label for="customPrice" class="form-label">Est. $</label>
+                <input type="number" id="customPrice" class="form-control" min="0" value="150">
+              </div>
+            </div>
+            <button class="btn btn-cta w-100 mt-3" id="addCustomStop">Add waypoint</button>
+
+            <div class="planner-summary mt-4">
+              <div>
+                <span class="summary-label">Total days</span>
+                <span class="summary-value" id="totalDays">0</span>
+              </div>
+              <div>
+                <span class="summary-label">Estimated cost</span>
+                <span class="summary-value" id="totalPrice">$0</span>
+              </div>
+            </div>
+            <button class="btn btn-outline-trail w-100 mt-3" id="useItineraryBtn">Use this itinerary for booking</button>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="trail" id="trailList">
+            <p class="trail-empty" id="trailEmpty">No waypoints yet &mdash; add one from a package or the form on the left.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BOOKING ============ -->
+  <section id="booking" class="section section-alt">
+    <div class="container">
+      <p class="eyebrow">04 &mdash; Lock it in</p>
+      <h2 class="section-title">Tell us when you'd like to walk</h2>
+      <p class="section-lede">We reply within a day with a confirmed guide and a final itinerary.</p>
+
+      <div class="row mt-3">
+        <div class="col-lg-8 mx-auto">
+          <form  method="post" action="/book"  id="bookingForm" class="booking-form card-quiet" novalidate>
+
+            <div id="bookingSuccess" class="alert alert-success d-none" role="alert">
+              Thanks &mdash; your request is in. We'll email a confirmed itinerary within 24 hours.
+            </div>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="fullName" class="form-label">Full name</label>
+                <input type="text" name="username" class="form-control" id="fullName" required placeholder="Enter your Name">
+              </div>
+              <div class="col-md-6">
+                <label for="email" class="form-label">Email</label>
+                <input type="email"  name="email" class="form-control" id="email" required placeholder="Enter your email">
+              </div>
+              <div class="col-md-6">
+                <label for="packageSelect" class="form-label">Package</label>
+                <select class="form-select" id="packageSelect" name="package" required>
+                  <option value="" selected disabled>Choose one&hellip;</option>
+                  <option>Everest Base Camp Trek</option>
+                  <option>Pokhara Lakeside Escape</option>
+                  <option>Chitwan Wildlife Safari</option>
+                  <option>Lumbini Pilgrimage Tour</option>
+                  <option>Custom itinerary (see notes)</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <label for="number" class="form-label">Phone Number</label>
+                <input type="number" name="number"  class="form-control" required>
+              </div>
+              <div class="col-md-3">
+                <label for="travelDate" class="form-label">Start date</label>
+                <input type="date" class="form-control" id="travelDate" required>
+              </div>
+              <div class="col-md-3">
+                <label for="travelers" class="form-label">Travelers</label>
+                <input type="number" name="num_travelers" class="form-control" id="travelers" min="1" value="1" required>
+              </div>
+              <div class="col-12">
+                <label for="notes" class="form-label">Notes &amp; itinerary</label>
+                <textarea class="form-control" name="note" id="notes" rows="4" placeholder="Dietary needs, fitness level, or paste your planned itinerary here."></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-cta btn-lg w-100 mt-4">Send booking request</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-md-4">
+        <a class="navbar-brand text-light" href="#top">
+          <span class="brand-flag" aria-hidden="true"></span>
+          Trailflag
+        </a>
+        <p class="footer-text mt-2">Independent trekking and tour operator based in Pokhara, Nepal.</p>
+      </div>
+      <div class="col-md-4">
+        <h4 class="footer-heading">Trail map</h4>
+        <ul class="footer-links">
+          <li><a href="#destinations">Destinations</a></li>
+          <li><a href="#packages">Packages</a></li>
+          <li><a href="#planner">Trip planner</a></li>
+          <li><a href="#booking">Book a trip</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h4 class="footer-heading">Reach us</h4>
+        <ul class="footer-links">
+          <li>himalayanhorizon.travel.gmail.com</li>
+          <li>+977 ***********</li>
+          <li>Lakeside, Pokhara, Nepal</li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-copy">&copy; 2026 Trailflag. Built for a front-end class assignment.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
